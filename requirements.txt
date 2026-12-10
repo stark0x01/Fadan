@@ -1,1 +1,6 @@
--r backend/requirements.txt
+fastapi
+uvicorn[standard]
+google-genai
+python-dotenv
+pydantic
+python-multipart
