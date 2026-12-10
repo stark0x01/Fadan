@@ -1,4 +1,9 @@
-const API_BASE = "http://127.0.0.1:8000";
+const API_BASE =
+    window.location.protocol === "file:" ||
+    ((window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost") &&
+        window.location.port !== "8000")
+        ? "http://127.0.0.1:8000"
+        : "";
 
 let currentFarmer = 'farmer_1';
 let currentClimate = 'none';
