@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فدّان (FADAN) - مستشار الفلاح الذكي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+    <div class="split-container">
+        <section class="farmer-section">
+            <header class="app-header">
+                <div class="header-brand">
+                    <div class="brand-icon">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <div class="brand-info">
+                        <h1>بشمهندس فدان</h1>
+                        <span class="subtext">
+                            <span class="online-dot"></span>
+                            <span id="presenceText">متصل الآن - بشمهندس فدان</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="profile-selector">
+                    <i class="fa-solid fa-user-check select-icon"></i>
+                    <select id="farmerSelect" onchange="changeFarmerProfile()">
+                        <option value="farmer_1">الحاج محمود (بطاطس - كفر الشيخ)</option>
+                        <option value="farmer_2">الحاج عبد الرحمن (طماطم - المنيا)</option>
+                        <option value="farmer_3">عم إبراهيم (قمح - طنطا)</option>
+                        <option value="farmer_4">عم رجب (أرض جاهزة للزراعة - دمنهور)</option>
+                    </select>
+                </div>
+
+                <div class="header-actions">
+                    <button class="action-btn" onclick="clearChat()" title="محادثة جديدة">
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div id="climateBar" class="climate-banner status-normal">
+                <div class="climate-info">
+                    <i id="climateIcon" class="fa-solid fa-sun-plant-wilt"></i>
+                    <span id="climateText">حالة الطقس الميداني: مستقر (28° م) - الظروف مثالية للعمليات الزراعية والرش الاعتيادي.</span>
+                </div>
+                <span class="live-pill">تحديث مباشر</span>
+            </div>
+
+            <div class="chat-stream" id="chatBody">
+                <div class="stream-divider">
+                    <span>اليوم</span>
+                </div>
+            </div>
+
+            <div class="compose-area">
+                <div class="quick-prompts">
+                    <button class="quick-btn" onclick="sendQuickMessage('أزرع إيه مناسب للأرض والجو دلوقتي؟')">أزرع إيه دلوقتي؟</button>
+                    <button class="quick-btn" onclick="sendQuickMessage('إيه حالة المحصول والري النهاردة؟')">حالة المحصول والري</button>
+                    <button class="quick-btn" onclick="sendQuickMessage('هل في خطر أمراض فطرية اليوم؟')">فحص الأمراض</button>
+                    <button class="quick-btn" onclick="sendQuickMessage('أرش مبيد إمتى وبأي جرعة؟')">موعد وجرعة الرش</button>
+                </div>
+
+                <div class="input-bar">
+                    <div class="input-pill">
+                        <label for="imageUpload" class="attach-btn" title="رفع صورة ورقة النبات">
+                            <i class="fa-solid fa-camera"></i>
+                        </label>
+                        <input type="file" id="imageUpload" accept="image/*" hidden onchange="handleImageUpload(event)">
+                        <input type="text" id="userInput" placeholder="اكتب رسالتك لفدّان..." onkeypress="handleKeyPress(event)">
+                    </div>
+
+                    <button class="wa-circle-btn send-btn" onclick="sendMessage()" title="إرسال">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <aside class="judge-section">
+            <div class="judge-header">
+                <div class="judge-title">
+                    <i class="fa-solid fa-microchip"></i>
+                    <span>لوحة تفكير الوكيل (Judge Trace)</span>
+                </div>
+                <button class="clear-logs-btn" onclick="clearLogs()" title="مسح السجل">
+                    <i class="fa-solid fa-trash-can"></i>
+                </button>
+            </div>
+
+            <div class="crisis-controls">
+                <span class="controls-label">محاكاة الأزمات المناخية:</span>
+                <div class="crisis-buttons">
+                    <button class="crisis-btn btn-normal" onclick="triggerClimateCrisis('none')">طبيعي</button>
+                    <button class="crisis-btn btn-heat" onclick="triggerClimateCrisis('heatwave')">موجة حر شديدة</button>
+                    <button class="crisis-btn btn-humid" onclick="triggerClimateCrisis('late_blight_humidity')">رطوبة وندوة متأخرة</button>
+                </div>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <span class="metric-label">زمن الاستجابة</span>
+                    <span class="metric-value" id="latencyVal">--</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">دقة النموذج</span>
+                    <span class="metric-value" id="confidenceVal">--</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">حالة المناخ</span>
+                    <span class="metric-value" id="climateStateVal">طبيعي ☀️</span>
+                </div>
+            </div>
+
+            <div class="terminal-window" id="terminalBody" dir="ltr"></div>
+        </aside>
+    </div>
+
+    <script src="app.js?v=2"></script>
+</body>
+</html>
